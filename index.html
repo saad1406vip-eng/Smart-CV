@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="وثائق المختبر">
+<meta name="theme-color" content="#0f4c5c">
+<title>محرر وثائق المختبر وبنك الدم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style id="page-style">@page{size:A4 portrait;margin:0}</style>
+<style>
+:root{--bg:#f3f6f8;--sf:#fff;--sf2:#eef3f5;--ac:#0f4c5c;--ac2:#16697a;--gd:#b08d57;--tx:#1b2631;--tx2:#55636f;--tx3:#93a1ad;--bd:#dde5ea;--red:#c53030;--r:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+button{font-family:inherit}
+
+/* Header */
+.app-header{background:var(--sf);border-bottom:1px solid var(--bd);padding:12px 14px 0;padding-top:calc(12px + env(safe-area-inset-top));position:sticky;top:0;z-index:100}
+.app-header h1{font-size:17px;font-weight:800;color:var(--ac)}
+.app-header p{font-size:11.5px;color:var(--tx2);margin:2px 0 10px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;padding:8px 12px;background:none;border:none;border-bottom:3px solid transparent;color:var(--tx3);font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tab-btn.active{color:var(--ac);border-bottom-color:var(--ac)}
+
+.tab-content{display:none;padding:14px;max-width:900px;margin:0 auto}
+.tab-content.active{display:block}
+
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.card-h{font-size:14px;font-weight:800;color:var(--ac);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card-h::before{content:'';width:3px;height:15px;background:var(--gd);border-radius:2px}
+.fg{margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:5px}
+input[type=text],input[type=date],input[type=number],input[type=color],textarea,select{width:100%;background:var(--sf2);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;color:var(--tx);font-family:'Cairo',sans-serif;font-size:16px;outline:none;direction:rtl}
+input[type=color]{padding:3px;height:42px}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);background:#fff}
+textarea{resize:vertical;min-height:70px;line-height:1.8}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--tx);margin:6px 0;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--ac)}
+.hint{font-size:11.5px;color:var(--tx2);background:#fbf8f2;border:1px solid #eadfca;border-radius:8px;padding:8px 10px;line-height:1.8;margin-top:6px}
+.hint code{background:#fff;border:1px solid #eadfca;border-radius:4px;padding:0 4px;font-family:inherit;color:var(--ac)}
+
+.btn{padding:11px 14px;border:none;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}
+.btn-p{background:var(--ac);color:#fff;width:100%}
+.btn-s{background:var(--sf2);color:var(--ac);border:1px solid var(--bd)}
+.btn-d{background:#fff5f5;color:var(--red);border:1px solid #fed7d7}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btns .btn{flex:1}
+
+/* People */
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 12px;border:1px solid var(--bd);background:#fff;border-radius:20px;font-size:12.5px;font-weight:700;color:var(--tx2);cursor:pointer}
+.chip.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.pcard{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.pc-name{font-weight:800;font-size:14.5px}
+.pc-sub{font-size:12px;color:var(--tx2);margin-top:2px;line-height:1.7}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--sf2);color:var(--ac);margin-left:4px}
+.pc-act{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pc-act button{flex:1;min-width:60px;padding:6px;font-size:12px;font-weight:700;border-radius:7px;border:1px solid var(--bd);background:var(--sf2);color:var(--ac);cursor:pointer}
+.pc-act button.danger{color:var(--red);background:#fff5f5;border-color:#fed7d7}
+.empty{text-align:center;color:var(--tx3);font-size:13px;padding:18px}
+.plist{max-height:260px;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:4px 10px;background:var(--sf2)}
+.plist .chk{border-bottom:1px solid var(--bd);padding:6px 0;margin:0}
+.plist .chk:last-child{border-bottom:none}
+.plist small{color:var(--tx2);font-weight:400}
+.link{background:none;border:none;color:var(--ac2);font-weight:700;font-size:12.5px;cursor:pointer;text-decoration:underline}
+
+.entry{background:var(--sf2);border:1px solid var(--bd);border-radius:9px;padding:10px;margin-bottom:8px;position:relative}
+.entry .x{position:absolute;top:8px;left:8px;background:#fff5f5;border:1px solid #fed7d7;border-radius:6px;color:var(--red);font-size:11px;padding:2px 8px;cursor:pointer}
+.add{width:100%;padding:9px;background:none;border:1px dashed var(--tx3);border-radius:8px;color:var(--tx2);font-size:13px;font-weight:700;cursor:pointer}
+.photo-box{display:flex;align-items:center;gap:12px}
+.photo-box img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid var(--gd)}
+
+/* Preview */
+.pv{background:#cfd8de;padding:10px;border-radius:var(--r)}
+.pv.guide .safe{outline:1.5px dashed #e53e3e}
+.pv-wrap{position:relative;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);margin-bottom:10px}
+.pv-wrap:last-child{margin-bottom:0}
+.pv-wrap>.page{position:absolute;top:0;right:0;transform-origin:top right}
+.pv-note{font-size:12px;color:var(--tx2);text-align:center;margin-top:8px}
+.warn{display:none;font-size:12.5px;color:var(--red);background:#fff5f5;border:1px solid #fed7d7;border-radius:8px;padding:8px 10px;margin-top:8px}
+.warn.show{display:block}
+.sticky-act{position:sticky;bottom:10px;z-index:50;margin-top:12px}
+.sticky-act .btn{box-shadow:0 4px 14px rgba(15,76,92,.3)}
+
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--ac);border-radius:20px;padding:10px 20px;font-size:13px;color:#fff;z-index:9999;opacity:0;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* ═══════ PAGES (preview + print) ═══════ */
+.page{position:relative;background:#fff;overflow:hidden;color:#111;font-family:'Noto Naskh Arabic','Cairo',serif;direction:rtl;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page.port{width:210mm;height:297mm}
+.page.land{width:297mm;height:210mm}
+.page .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0}
+.page .safe{position:absolute;z-index:1;overflow:hidden;display:flex;flex-direction:column}
+
+/* Certificate */
+.cert{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:2mm 4mm}
+.cert-title{font-family:'Amiri',serif;font-size:32pt;font-weight:700;color:var(--ac);line-height:1.3}
+.cert-intro{font-size:14.5pt;line-height:1.8;white-space:pre-line}
+.cert-name{font-size:23pt;font-weight:700;color:var(--ac);border-bottom:1.5px solid var(--ac);padding:0 8mm 1mm}
+.cert-name .lb{font-size:15pt;color:#333;font-weight:600}
+.cert-sub{font-size:12.5pt;color:#444}
+.cert-body{font-size:14pt;line-height:2;max-width:235mm;white-space:pre-line}
+.cert-foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm}
+.sig{text-align:center;min-width:62mm;font-size:12pt;line-height:1.8}
+.sig .t{font-weight:700}
+.sig .l{color:#555;font-size:10.5pt;margin-top:2mm}
+.cert-date{font-size:11pt;color:#333;line-height:1.8;text-align:center}
+.page.port .cert-title{font-size:28pt}
+.page.port .cert-body{font-size:13.5pt}
+.page.port .sig{min-width:50mm;font-size:11pt}
+
+/* Letter */
+.ltr{flex:1;display:flex;flex-direction:column;line-height:1.95}
+.ltr-meta{display:flex;justify-content:space-between;gap:4mm;font-size:10.5pt;color:#222;border-bottom:1px solid #999;padding-bottom:1.5mm;margin-bottom:5mm;font-family:'Cairo',sans-serif}
+.ltr-to{display:flex;justify-content:space-between;font-weight:700;font-size:1.05em}
+.ltr-subj{text-align:center;font-weight:700;margin:3mm 0 2mm;text-decoration:underline;text-underline-offset:4px}
+.ltr-greet{margin:1mm 0}
+.ltr-body{white-space:pre-wrap;text-align:justify}
+.ltr-close{text-align:center;font-weight:600;margin-top:4mm}
+.ltr-sig{align-self:flex-end;text-align:center;min-width:65mm;margin-top:4mm;line-height:2}
+.ltr-sig .t{font-weight:700}
+.ltr-sig .sp{height:9mm}
+.ltr-cc{margin-top:auto;font-size:10pt;line-height:1.7;padding-top:3mm}
+
+/* Sheets */
+.sh{flex:1;display:flex;flex-direction:column}
+.sh-title{text-align:center;font-weight:700;font-size:16pt;color:var(--ac)}
+.sh-sub{text-align:center;font-size:10.5pt;color:#333;margin:1mm 0 3mm;line-height:1.7}
+table.sht{width:100%;border-collapse:collapse;font-size:10.5pt;font-family:'Cairo',sans-serif}
+table.sht th,table.sht td{border:1px solid #555;padding:0 1.5mm;height:8.5mm;text-align:center}
+table.sht td.nm{text-align:right}
+table.sht th{background:#e8eff2;font-weight:700}
+.sh-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:3mm;font-size:10pt}
+
+/* CV */
+.cv{flex:1;font-family:'Cairo',sans-serif;font-size:10.5pt;line-height:1.7}
+.cv-h{display:flex;gap:5mm;align-items:center;border-bottom:2px solid var(--ac);padding-bottom:3mm;margin-bottom:3mm}
+.cv-ph{width:26mm;height:26mm;border-radius:50%;object-fit:cover;border:1.5px solid var(--ac)}
+.cv-n{font-size:19pt;font-weight:800;color:var(--ac);line-height:1.3}
+.cv-j{font-size:12pt;color:#333;font-weight:600}
+.cv-c{font-size:9.5pt;color:#444;display:flex;flex-wrap:wrap;gap:1mm 5mm;margin-top:1mm}
+.cv-s{margin-bottom:3mm}
+.cv-st{font-size:11.5pt;font-weight:800;color:var(--ac);border-bottom:1px solid #bbb;margin-bottom:1.5mm}
+.cv-i{margin-bottom:1.5mm}
+.cv-ih{font-weight:700}
+.cv-is{color:#555;font-size:9.5pt}
+.cv-sk{display:flex;flex-wrap:wrap;gap:1.5mm}
+.cv-sk span{border:1px solid #bbb;border-radius:3mm;padding:0 2.5mm;font-size:9.5pt}
+
+.test-box{flex:1;border:2px dashed #c53030;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14pt;line-height:2;color:#c53030;font-family:'Cairo',sans-serif}
+
+@media screen{#print-root{display:none}}
+@media print{
+  body>*:not(#print-root){display:none!important}
+  #print-root{display:block!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .page{page-break-after:always;break-after:page;transform:none!important}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  .safe{outline:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <h1>محرر وثائق المختبر وبنك الدم</h1>
+  <p id="hdr-sub"></p>
+  <div class="tabs">
+    <button class="tab-btn active" data-t="people" onclick="switchTab('people')">السجل</button>
+    <button class="tab-btn" data-t="cert" onclick="switchTab('cert')">الشهادات</button>
+    <button class="tab-btn" data-t="letter" onclick="switchTab('letter')">الخطابات والإفادات</button>
+    <button class="tab-btn" data-t="sheet" onclick="switchTab('sheet')">الكشوفات</button>
+    <button class="tab-btn" data-t="cv" onclick="switchTab('cv')">السيرة الذاتية</button>
+    <button class="tab-btn" data-t="settings" onclick="switchTab('settings')">الإعدادات</button>
+  </div>
+</div>
+
+<!-- ═══════ السجل ═══════ -->
+<div id="tab-people" class="tab-content active">
+  <div class="card">
+    <div class="card-h" id="p-form-title">إضافة شخص إلى السجل</div>
+    <div class="row">
+      <div class="fg"><label>الفئة</label>
+        <select id="p-cat" onchange="toggleFields()">
+          <option value="staff">موظف / موظفة</option>
+          <option value="trainee">متدرب / متدربة</option>
+          <option value="volunteer">متطوع / متطوعة</option>
+          <option value="donor">متبرع / متبرعة بالدم</option>
+        </select>
+      </div>
+      <div class="fg"><label>الجنس</label>
+        <select id="p-g"><option value="m">ذكر</option><option value="f">أنثى</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>الاسم الكامل</label><input type="text" id="p-name" placeholder="الاسم الثلاثي أو الرباعي"></div>
+    <div class="row">
+      <div class="fg"><label>رقم الجوال</label><input type="text" id="p-phone" inputmode="tel" placeholder="05xxxxxxxx"></div>
+      <div class="fg"><label>رقم الهوية / الإقامة</label><input type="text" id="p-nid" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div class="fg" data-for="staff trainee"><label id="lbl-job">المسمى الوظيفي</label><input type="text" id="p-job" list="dl-job"></div>
+      <div class="fg" data-for="staff"><label>الرقم الوظيفي</label><input type="text" id="p-empNo" inputmode="numeric"></div>
+      <div class="fg" data-for="trainee volunteer"><label id="lbl-org">الجامعة / الكلية</label><input type="text" id="p-org" list="dl-org"></div>
+    </div>
+    <div class="fg" data-for="trainee"><label>نوع التدريب</label><input type="text" id="p-trainType" list="dl-train"></div>
+    <div class="row3" data-for="trainee volunteer">
+      <div class="fg"><label>من تاريخ</label><input type="date" id="p-from"></div>
+      <div class="fg"><label>إلى تاريخ</label><input type="date" id="p-to"></div>
+      <div class="fg"><label>عدد الساعات</label><input type="number" id="p-hours" inputmode="numeric"></div>
+    </div>
+    <div class="row3" data-for="donor">
+      <div class="fg"><label>فصيلة الدم</label><input type="text" id="p-blood" list="dl-blood"></div>
+      <div class="fg"><label>تاريخ التبرع</label><input type="date" id="p-donDate"></div>
+      <div class="fg"><label>عدد مرات التبرع</label><input type="number" id="p-donCount" inputmode="numeric"></div>
+    </div>
+    <div class="fg"><label>ملاحظات</label><input type="text" id="p-notes"></div>
+    <div class="btns">
+      <button class="btn btn-p" onclick="savePerson()">حفظ في السجل</button>
+      <button class="btn btn-s" id="p-cancel" style="display:none" onclick="clearPersonForm()">إلغاء التعديل</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">السجل</div>
+    <div class="chips" id="p-chips"></div>
+    <div class="fg"><input type="text" id="p-search" placeholder="بحث بالاسم أو الجوال أو الهوية..." oninput="renderPeople()"></div>
+    <div id="p-list"></div>
+  </div>
+</div>
+
+<!-- ═══════ الشهادات ═══════ -->
+<div id="tab-cert" class="tab-content">
+  <div class="card">
+    <div class="card-h">نوع الشهادة</div>
+    <div class="row">
+      <div class="fg"><label>الفئة</label>
+        <select id="c-cat" onchange="onCertCat()">
+          <option value="staff">الموظفون</option>
+          <option value="trainee">المتدربون</option>
+          <option value="volunteer">المتطوعون</option>
+          <option value="donor">المتبرعون بالدم</option>
+        </select>
+      </div>
+      <div class="fg"><label>اتجاه الطباعة</label>
+        <select id="c-o"><option value="l">أفقي (BG2)</option><option value="p">عمودي (BG)</option></select>
+      </div>
+    </div>
+    <div class="fg"><label>النموذج</label><select id="c-tpl" onchange="loadCertTpl()"></select></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">المستفيدون</div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+      <label style="margin:0">اختر من السجل (شهادة لكل اسم)</label>
+      <button class="link" onclick="certAll()">تحديد / إلغاء الكل</button>
+    </div>
+    <div class="plist" id="c-people"></div>
+    <label style="margin-top:12px">أو اكتب اسماً غير مسجل</label>
+    <div class="row">
+      <div class="fg"><input type="text" id="c-mname" placeholder="الاسم"></div>
+      <div class="fg"><select id="c-mg"><option value="m">ذكر</option><option value="f">أنثى</option></select></div>
+    </div>
+    <div class="fg"><input type="text" id="c-msub" placeholder="سطر تحت الاسم (اختياري): المسمى أو التخصص أو الجهة"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">نص الشهادة</div>
+    <div class="fg"><label>العنوان</label><input type="text" id="c-title"></div>
+    <div class="fg"><label>المقدمة</label><textarea id="c-intro" rows="2"></textarea></div>
+    <div class="fg"><label>نص التكريم</label><textarea id="c-body" rows="5"></textarea></div>
+    <div class="hint">الصيغة <code>{مذكر|مؤنث}</code> تتحول تلقائياً حسب جنس كل مستفيد. والحقول <code>[من]</code> <code>[إلى]</code> <code>[الساعات]</code> <code>[التخصص]</code> <code>[الجهة]</code> <code>[الفصيلة]</code> <code>[تاريخ_التبرع]</code> تُملأ من السجل.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">التاريخ والتوقيع</div>
+    <div class="fg"><label>تاريخ الإصدار</label><input type="date" id="c-date"></div>
+    <label class="chk"><input type="checkbox" id="c-sig2"> إضافة توقيع ثانٍ (من الإعدادات)</label>
+  </div>
+
+  <div class="card">
+    <div class="card-h">المعاينة</div>
+    <div class="pv" id="pv-cert"></div>
+    <div class="warn" id="pv-cert-w">النص أطول من مساحة الكتابة — اختصر النص أو عدّل الهوامش من الإعدادات.</div>
+  </div>
+  <div class="sticky-act"><button class="btn btn-p" id="c-print" onclick="doPrint(certPages())">طباعة / حفظ PDF</button></div>
+</div>
+
+<!-- ═══════ الخطابات ═══════ -->
+<div id="tab-letter" class="tab-content">
+  <div class="card">
+    <div class="card-h">النموذج</div>
+    <div class="fg"><label>نوع الخطاب</label><select id="l-tpl" onchange="loadLetterTpl()"></select></div>
+    <div class="fg"><label>الشخص المعني (لتعبئة البيانات تلقائياً)</label><select id="l-person"></select></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">بيانات الخطاب</div>
+    <label class="chk"><input type="checkbox" id="l-meta" checked> إظهار سطر الرقم والتاريخ والمرفقات</label>
+    <div class="row3">
+      <div class="fg"><label>الرقم</label><input type="text" id="l-num"></div>
+      <div class="fg"><label>التاريخ</label><input type="date" id="l-date"></div>
+      <div class="fg"><label>المرفقات</label><input type="text" id="l-att"></div>
+    </div>
+    <div class="row">
+      <div class="fg"><label>المُخاطَب</label><input type="text" id="l-to" list="dl-to"></div>
+      <div class="fg"><label>صيغة الختام للمخاطب</label><input type="text" id="l-suf" list="dl-suf"></div>
+    </div>
+    <div class="fg"><label>الموضوع</label><input type="text" id="l-subj"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">نص الخطاب</div>
+    <label class="chk"><input type="checkbox" id="l-greet" checked> السلام عليكم ورحمة الله وبركاته، وبعد:</label>
+    <div class="fg"><textarea id="l-body" rows="10"></textarea></div>
+    <div class="hint">استبدل <code>(......)</code> بالمعلومة المطلوبة. الصيغة <code>{مذكر|مؤنث}</code> تتحول حسب جنس الشخص المختار.</div>
+    <div class="fg" style="margin-top:10px"><label>الختام</label>
+      <select id="l-close">
+        <option>وتقبلوا خالص التحية والتقدير،،،</option>
+        <option>والسلام عليكم ورحمة الله وبركاته،،،</option>
+        <option>والله الموفق،،،</option>
+        <option value="">بدون</option>
+      </select>
+    </div>
+    <div class="fg"><label>صورة مع التحية لـ (سطر لكل جهة)</label><textarea id="l-cc" rows="2"></textarea></div>
+    <div class="fg"><label>حجم الخط: <span id="l-fs-v"></span></label><input type="range" id="l-fs" min="11" max="17" step="0.5" style="width:100%" oninput="$('l-fs-v').textContent=this.value"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">المعاينة</div>
+    <div class="pv" id="pv-letter"></div>
+    <div class="warn" id="pv-letter-w">النص أطول من الصفحة — صغّر حجم الخط أو اختصر النص.</div>
+  </div>
+  <div class="sticky-act"><button class="btn btn-p" onclick="doPrint(letterPages())">طباعة / حفظ PDF</button></div>
+</div>
+
+<!-- ═══════ الكشوفات ═══════ -->
+<div id="tab-sheet" class="tab-content">
+  <div class="card">
+    <div class="card-h">إعداد الكشف</div>
+    <div class="row">
+      <div class="fg"><label>نوع الكشف</label>
+        <select id="s-type" onchange="autoSheetTitle()">
+          <option value="att">كشف حضور وانصراف</option>
+          <option value="ack">كشف توقيع بالعلم والاطلاع</option>
+          <option value="list">بيان بيانات من السجل</option>
+        </select>
+      </div>
+      <div class="fg"><label>الفئة</label>
+        <select id="s-cat" onchange="autoSheetTitle()">
+          <option value="staff">الموظفون</option>
+          <option value="trainee">المتدربون</option>
+          <option value="volunteer">المتطوعون</option>
+          <option value="donor">المتبرعون بالدم</option>
+          <option value="all">الجميع</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>عنوان الكشف</label><input type="text" id="s-title"></div>
+    <div class="fg"><label>الموضوع / ملاحظة تحت العنوان (اختياري)</label><input type="text" id="s-note"></div>
+    <div class="row3">
+      <div class="fg"><label>التاريخ</label><input type="date" id="s-date"></div>
+      <div class="fg"><label>صفوف فارغة</label><input type="number" id="s-extra" value="3" inputmode="numeric"></div>
+      <div class="fg"><label>الاتجاه</label><select id="s-o"><option value="p">عمودي</option><option value="l">أفقي</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">المعاينة</div>
+    <div class="pv" id="pv-sheet"></div>
+  </div>
+  <div class="sticky-act"><button class="btn btn-p" onclick="doPrint(sheetPages())">طباعة / حفظ PDF</button></div>
+</div>
+
+<!-- ═══════ السيرة الذاتية ═══════ -->
+<div id="tab-cv" class="tab-content">
+  <div class="card">
+    <div class="card-h">البيانات الشخصية</div>
+    <div class="photo-box fg">
+      <img id="cv-photo-img" alt="" style="display:none">
+      <div style="flex:1">
+        <input type="file" id="cv-photo" accept="image/*" onchange="loadPhoto(event)" style="display:none">
+        <div class="btns" style="margin:0">
+          <button class="btn btn-s" onclick="$('cv-photo').click()">رفع صورة شخصية</button>
+          <button class="btn btn-d" id="cv-photo-del" style="display:none" onclick="removePhoto()">حذف</button>
+        </div>
+      </div>
+    </div>
+    <div class="fg"><label>الاسم الكامل</label><input type="text" data-cv="name"></div>
+    <div class="fg"><label>المسمى الوظيفي</label><input type="text" data-cv="job" list="dl-job"></div>
+    <div class="row">
+      <div class="fg"><label>الجوال</label><input type="text" data-cv="phone" inputmode="tel"></div>
+      <div class="fg"><label>البريد الإلكتروني</label><input type="text" data-cv="email" inputmode="email" style="direction:ltr;text-align:right"></div>
+    </div>
+    <div class="row">
+      <div class="fg"><label>المدينة</label><input type="text" data-cv="city"></div>
+      <div class="fg"><label>الجنسية</label><input type="text" data-cv="nat"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h">الملخص المهني</div>
+    <div class="fg"><select id="cv-preset" onchange="applyCvPreset()">
+      <option value="">— نموذج جاهز —</option>
+      <option value="tech">فني مختبر طبي</option>
+      <option value="spec">أخصائي مختبرات طبية</option>
+      <option value="bb">بنك الدم</option>
+      <option value="head">رئيس / مشرف مختبر</option>
+      <option value="grad">خريج / متدرب</option>
+    </select></div>
+    <div class="fg"><textarea data-cv="summary" id="cv-summary" rows="4"></textarea></div>
+  </div>
+  <div class="card"><div class="card-h">الخبرات العملية</div><div id="cv-exp"></div><button class="add" onclick="addItem('exp')">+ إضافة خبرة</button></div>
+  <div class="card"><div class="card-h">المؤهلات العلمية</div><div id="cv-edu"></div><button class="add" onclick="addItem('edu')">+ إضافة مؤهل</button></div>
+  <div class="card"><div class="card-h">الدورات والشهادات المهنية</div><div id="cv-crs"></div><button class="add" onclick="addItem('crs')">+ إضافة دورة</button></div>
+  <div class="card">
+    <div class="card-h">المهارات</div>
+    <div class="fg"><textarea data-cv="skills" rows="3" placeholder="افصل بين المهارات بفاصلة أو سطر جديد"></textarea></div>
+  </div>
+  <div class="card">
+    <div class="card-h">المعاينة</div>
+    <label class="chk"><input type="checkbox" data-cv="official"> الطباعة على النموذج الرسمي للمستشفى</label>
+    <div class="pv" id="pv-cv"></div>
+    <div class="warn" id="pv-cv-w">المحتوى أطول من صفحة واحدة — اختصر الوصف أو قلل العناصر.</div>
+  </div>
+  <div class="sticky-act"><button class="btn btn-p" onclick="doPrint(cvPages())">طباعة / حفظ PDF</button></div>
+</div>
+
+<!-- ═══════ الإعدادات ═══════ -->
+<div id="tab-settings" class="tab-content">
+  <div class="card">
+    <div class="card-h">الجهة والتوقيع</div>
+    <div class="fg"><label>اسم المستشفى</label><input type="text" data-s="hospital"></div>
+    <div class="fg"><label>اسم القسم</label><input type="text" data-s="dept"></div>
+    <div class="row">
+      <div class="fg"><label>اسم الموقّع</label><input type="text" data-s="signerName"></div>
+      <div class="fg"><label>منصب الموقّع</label><input type="text" data-s="signerTitle"></div>
+    </div>
+    <div class="row">
+      <div class="fg"><label>التوقيع الثاني — الاسم</label><input type="text" data-s="sig2Name"></div>
+      <div class="fg"><label>التوقيع الثاني — المنصب</label><input type="text" data-s="sig2Title"></div>
+    </div>
+    <div class="row">
+      <div class="fg"><label>صيغة التاريخ داخل النصوص</label>
+        <select data-s="dateFmt"><option value="h">هجري</option><option value="g">ميلادي</option><option value="b">هجري وميلادي</option></select>
+      </div>
+      <div class="fg"><label>لون العناوين</label><input type="color" data-s="ac"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">هوامش النموذج الرسمي (بالمليمتر)</div>
+    <div class="hint" style="margin:0 0 10px">اضبط الهوامش حتى تقع منطقة الكتابة (الإطار الأحمر المتقطع) بين ترويسة النموذج وتذييله. اطبع صفحة اختبار للتأكد.</div>
+    <label>العمودي — BG.PNG</label>
+    <div class="row3">
+      <div class="fg"><label>أعلى</label><input type="number" data-s="pt" inputmode="decimal"></div>
+      <div class="fg"><label>أسفل</label><input type="number" data-s="pb" inputmode="decimal"></div>
+      <div class="fg"><label>الجانبين</label><input type="number" data-s="ps" inputmode="decimal"></div>
+    </div>
+    <label>الأفقي — BG2.PNG</label>
+    <div class="row3">
+      <div class="fg"><label>أعلى</label><input type="number" data-s="lt" inputmode="decimal"></div>
+      <div class="fg"><label>أسفل</label><input type="number" data-s="lb" inputmode="decimal"></div>
+      <div class="fg"><label>الجانبين</label><input type="number" data-s="ls" inputmode="decimal"></div>
+    </div>
+    <label class="chk"><input type="checkbox" data-s="guide"> إظهار إطار منطقة الكتابة في كل المعاينات</label>
+    <div class="pv guide" id="pv-settings" style="margin-top:8px"></div>
+    <div class="btns">
+      <button class="btn btn-s" onclick="testPrint('p')">صفحة اختبار عمودية</button>
+      <button class="btn btn-s" onclick="testPrint('l')">صفحة اختبار أفقية</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h">النسخ الاحتياطي</div>
+    <div class="hint" style="margin:0 0 8px">البيانات محفوظة في هذا المتصفح فقط. صدّر نسخة احتياطية دورياً لنقلها لجهاز آخر أو حمايتها من الضياع.</div>
+    <div class="btns">
+      <button class="btn btn-s" onclick="exportData()">تصدير نسخة</button>
+      <button class="btn btn-s" onclick="$('imp').click()">استيراد نسخة</button>
+    </div>
+    <input type="file" id="imp" accept=".json,application/json" style="display:none" onchange="importData(event)">
+    <div class="btns"><button class="btn btn-d" onclick="wipeAll()">حذف جميع البيانات</button></div>
+  </div>
+</div>
+
+<datalist id="dl-job">
+  <option>فني مختبر طبي</option><option>فنية مختبر طبي</option>
+  <option>أخصائي مختبرات طبية</option><option>أخصائية مختبرات طبية</option>
+  <option>فني بنك دم</option><option>فنية بنك دم</option>
+  <option>فني سحب دم</option><option>فنية سحب دم</option>
+  <option>مشرف فنيي المختبر</option><option>رئيس قسم المختبر وبنك الدم</option>
+  <option>علوم المختبرات الطبية</option><option>تقنية المختبرات الطبية</option>
+  <option>علوم المختبرات الإكلينيكية</option><option>كاتب / مدخل بيانات</option>
+</datalist>
+<datalist id="dl-org">
+  <option>جامعة الملك خالد</option><option>جامعة بيشة</option><option>جامعة الباحة</option>
+  <option>جامعة جازان</option><option>جامعة الملك سعود</option><option>جامعة الملك عبدالعزيز</option>
+  <option>جامعة أم القرى</option><option>كلية العلوم الطبية التطبيقية</option>
+  <option>المنصة الوطنية للعمل التطوعي</option>
+</datalist>
+<datalist id="dl-train">
+  <option>سنة الامتياز</option><option>تدريب تعاوني</option><option>تدريب صيفي</option>
+  <option>تدريب ميداني</option><option>تدريب على رأس العمل</option>
+</datalist>
+<datalist id="dl-blood">
+  <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+  <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+</datalist>
+<datalist id="dl-to">
+  <option>سعادة مدير المستشفى</option>
+  <option>سعادة مساعد مدير المستشفى للشؤون الطبية</option>
+  <option>سعادة مساعد مدير المستشفى للخدمات الطبية المساندة</option>
+  <option>سعادة مدير إدارة الموارد البشرية</option>
+  <option>سعادة مدير إدارة الإمداد والتموين</option>
+  <option>سعادة مدير إدارة الهندسة الطبية</option>
+  <option>سعادة مدير إدارة التدريب والتعليم</option>
+  <option>سعادة مدير إدارة الجودة وسلامة المرضى</option>
+  <option>سعادة رئيس قسم مكافحة العدوى</option>
+  <option>لمن يهمه الأمر</option>
+  <option>جميع منسوبي قسم المختبر وبنك الدم</option>
+</datalist>
+<datalist id="dl-suf">
+  <option>المحترم</option><option>المحترمة</option><option>المحترمين</option>
+  <option>حفظه الله</option><option>حفظها الله</option>
+</datalist>
+
+<div class="toast" id="toast"></div>
+<div id="print-root"></div>
+
+<script>
+// ══════════ STATE ══════════
+const KEY='labdocs.v2';
+const DEF={hospital:'مستشفى سبت العلايا العام',dept:'قسم المختبر وبنك الدم',signerName:'سعد علي سعد القرني',signerTitle:'رئيس قسم المختبر وبنك الدم',sig2Name:'',sig2Title:'مدير المستشفى',ac:'#0f4c5c',dateFmt:'h',pt:40,pb:32,ps:18,lt:44,lb:34,ls:20,mv:2,plainM:14,guide:false,fs:14};
+const CATS={
+  staff:{n:'موظف',pl:'الموظفين',chip:'الموظفون',lbl:'{الأستاذ|الأستاذة}'},
+  trainee:{n:'متدرب',pl:'المتدربين والمتدربات',chip:'المتدربون',lbl:'{المتدرب|المتدربة}'},
+  volunteer:{n:'متطوع',pl:'المتطوعين والمتطوعات',chip:'المتطوعون',lbl:'{المتطوع|المتطوعة}'},
+  donor:{n:'متبرع',pl:'المتبرعين بالدم',chip:'المتبرعون',lbl:'{المتبرع|المتبرعة}'}
+};
+const PF=['cat','g','name','phone','nid','job','empNo','org','trainType','from','to','hours','blood','donDate','donCount','notes'];
+
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(d){const st={...DEF,...(d.settings||{})};
+    if(st.mv!==DEF.mv){['pt','pb','ps','lt','lb','ls','mv'].forEach(k=>st[k]=DEF[k])}
+    return{settings:st,people:d.people||[],cv:d.cv||{}}}}catch(e){}
+  return{settings:{...DEF},people:[],cv:{}};
+}
+let DB=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('تعذر الحفظ — مساحة التخزين ممتلئة')}}
+
+// ══════════ UTILS ══════════
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const pad=n=>String(n).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2300)}
+function todayISO(){const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function pd(s){if(!s)return null;const[y,m,d]=s.split('-').map(Number);return y?new Date(y,m-1,d):null}
+function greg(d){return`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}م`}
+function hij(d){
+  try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(d);
+    const g=t=>(p.find(x=>x.type===t)||{}).value;return`${g('year')}/${g('month')}/${g('day')}هـ`}catch(e){return greg(d)}
+}
+function weekday(d){try{return d.toLocaleDateString('ar-SA',{weekday:'long'})}catch(e){return''}}
+function fd(s){const d=pd(s);if(!d)return'';const f=DB.settings.dateFmt;return f==='g'?greg(d):f==='b'?`${hij(d)} الموافق ${greg(d)}`:hij(d)}
+function gfill(t,g){return String(t||'').replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,m,f)=>g==='f'?f:m)}
+function tfill(t,p){
+  p=p||{};const S=DB.settings;
+  const map={'الاسم':p.name,'المسمى':p.job,'التخصص':p.job,'الجهة':p.org,'من':fd(p.from),'إلى':fd(p.to),'الساعات':p.hours,'الفصيلة':p.blood,'تاريخ_التبرع':fd(p.donDate),'عدد_التبرعات':p.donCount,'الهوية':p.nid,'الرقم_الوظيفي':p.empNo,'نوع_التدريب':p.trainType,'القسم':S.dept,'المستشفى':S.hospital};
+  return gfill(t,p.g).replace(/\[([^\]]+)\]/g,(a,k)=>k in map?(map[k]?map[k]:'(......)'):a);
+}
+const findP=id=>DB.people.find(p=>p.id===id);
+
+// ══════════ TEMPLATES ══════════
+const TH='يتقدم [القسم] ب[المستشفى]\nبخالص الشكر والتقدير إلى';
+const CERT_T={
+  staff:[
+    {k:'thanks',n:'شكر وتقدير عام',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لجهوده|لجهودها} المتميزة {وعطائه|وعطائها} المستمر، {وإخلاصه|وإخلاصها} في أداء المهام الموكلة {إليه|إليها}، {ومساهمته|ومساهمتها} الفاعلة في رفع جودة الخدمات المخبرية المقدمة للمرضى.\nسائلين المولى عز وجل {له|لها} دوام التوفيق والسداد.'},
+    {k:'excel',n:'تميز في الأداء',title:'شهادة تميز',intro:TH,body:'تقديراً {لتميزه|لتميزها} {وإبداعه|وإبداعها} في العمل المخبري، {وحرصه|وحرصها} الدائم على دقة النتائج وسرعة إنجازها وسلامة المرضى.\nمتمنين {له|لها} مزيداً من التقدم والنجاح.'},
+    {k:'quality',n:'الجودة وسلامة المرضى',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لجهوده|لجهودها} المميزة في تطبيق معايير الجودة وسلامة المرضى ومكافحة العدوى في المختبر، {ودوره|ودورها} الفاعل في الاستعداد لزيارات التقييم والاعتماد.\nسائلين الله {له|لها} دوام التوفيق.'},
+    {k:'extra',n:'جهود إضافية وضغط عمل',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً لما {بذله|بذلته} من جهد مضاعف وروح مسؤولية عالية خلال فترات ضغط العمل، {وتعاونه|وتعاونها} المثمر مع {زملائه|زملائها} لضمان استمرارية الخدمة المخبرية على مدار الساعة.'},
+    {k:'team',n:'روح الفريق',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً لروح الفريق العالية التي {أظهرها|أظهرتها}، {وتعاونه|وتعاونها} المثمر مع {زملائه|زملائها}، {ومساهمته|ومساهمتها} الفاعلة في إنجاح أعمال القسم.\nمتمنين {له|لها} دوام التوفيق.'},
+    {k:'service',n:'نهاية خدمة / انتقال',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لسنوات خدمته|لسنوات خدمتها} المخلصة في [القسم] ب[المستشفى]، وما {قدمه|قدمته} من عطاء وإخلاص في خدمة المرضى والمراجعين.\nسائلين الله {له|لها} التوفيق في {مسيرته|مسيرتها} القادمة.'}
+  ],
+  trainee:[
+    {k:'done',n:'إتمام فترة تدريب',title:'شهادة إتمام تدريب',intro:'يشهد [القسم] ب[المستشفى] بأن',body:'قد {أتم|أتمت} بنجاح فترة التدريب العملي ([نوع_التدريب]) في أقسام المختبر وبنك الدم خلال الفترة من [من] إلى [إلى] بإجمالي ([الساعات]) ساعة تدريبية، وقد {أبدى|أبدت} خلالها التزاماً وانضباطاً ورغبة جادة في التعلم واكتساب المهارات المخبرية.\nمتمنين {له|لها} مستقبلاً مهنياً مشرقاً.'},
+    {k:'thanks',n:'شكر لمتدرب متميز',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لتميزه|لتميزها} خلال فترة التدريب العملي في [القسم] من [من] إلى [إلى]، وما {أظهره|أظهرته} من جدية وانضباط وحسن تعامل مع الزملاء والمرضى.\nمتمنين {له|لها} دوام التوفيق والنجاح.'}
+  ],
+  volunteer:[
+    {k:'vol',n:'شكر على العمل التطوعي',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لمشاركته|لمشاركتها} في العمل التطوعي ب[القسم] خلال الفترة من [من] إلى [إلى] بإجمالي ([الساعات]) ساعة تطوعية، وما {قدمه|قدمته} من عطاء يجسّد روح المسؤولية وخدمة المجتمع.\nجعل الله ذلك في ميزان {حسناته|حسناتها}.'},
+    {k:'campaign',n:'المشاركة في حملة تبرع بالدم',title:'شهادة شكر وتقدير',intro:TH,body:'تقديراً {لمشاركته|لمشاركتها} الفاعلة في تنظيم حملة التبرع بالدم التي أقامها بنك الدم ب[المستشفى]، {وإسهامه|وإسهامها} في نشر الوعي بأهمية التبرع بالدم وخدمة المرضى.\nجعل الله ذلك في ميزان {حسناته|حسناتها}.'}
+  ],
+  donor:[
+    {k:'don',n:'شكر متبرع بالدم',title:'شهادة شكر وتقدير',intro:'يتقدم بنك الدم ب[المستشفى]\nبخالص الشكر والتقدير إلى',body:'تقديراً {لمبادرته|لمبادرتها} الإنسانية النبيلة بالتبرع بالدم بتاريخ [تاريخ_التبرع]، {وإسهامه|وإسهامها} في إنقاذ حياة المرضى وتعزيز مخزون بنك الدم.\nقال تعالى: ﴿وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا﴾'},
+    {k:'repeat',n:'متبرع دائم',title:'شهادة شكر وتقدير',intro:'يتقدم بنك الدم ب[المستشفى]\nبخالص الشكر والتقدير إلى',body:'تقديراً {لعطائه|لعطائها} المتواصل {وتبرعه|وتبرعها} بالدم ([عدد_التبرعات]) مرات، {ليكون|لتكون} مثالاً يُحتذى في البذل والعطاء وخدمة المرضى.\nجعل الله ذلك في ميزان {حسناته|حسناتها}.'}
+  ]
+};
+
+const GIVEN='\n\nوقد {أعطي|أعطيت} هذه الإفادة بناءً على {طلبه|طلبها} دون أدنى مسؤولية على المستشفى تجاه الغير.';
+const LETTER_T=[
+  {k:'train_cert',n:'إفادة تدريب (لمن يهمه الأمر)',cat:'trainee',to:'لمن يهمه الأمر',suf:'',subj:'إفادة تدريب',greet:false,
+   body:'يفيد [القسم] ب[المستشفى] بأن {الطالب|الطالبة}/ [الاسم]، تخصص [التخصص] من [الجهة]، قد {أمضى|أمضت} فترة التدريب العملي ([نوع_التدريب]) في أقسام المختبر وبنك الدم خلال الفترة من [من] إلى [إلى] بإجمالي ([الساعات]) ساعة تدريبية، وقد {كان ملتزماً|كانت ملتزمة} بالحضور والانضباط وأنظمة العمل طوال فترة التدريب.'+GIVEN},
+  {k:'train_ok',n:'الموافقة على طلب تدريب',cat:'trainee',to:'سعادة مدير إدارة التدريب والتعليم',suf:'المحترم',subj:'الموافقة على تدريب {طالب|طالبة}',greet:true,
+   body:'إشارة إلى طلب التدريب المقدم من {الطالب|الطالبة}/ [الاسم]، تخصص [التخصص] من [الجهة]، نفيدكم بأنه لا مانع لدى [القسم] من {قبوله|قبولها} للتدريب خلال الفترة من [من] إلى [إلى]، على أن {يلتزم|تلتزم} بأنظمة العمل وسياسات السلامة ومكافحة العدوى المعمول بها في المختبر.\n\nنأمل الاطلاع واستكمال اللازم.'},
+  {k:'vol_cert',n:'إفادة عمل تطوعي',cat:'volunteer',to:'لمن يهمه الأمر',suf:'',subj:'إفادة عمل تطوعي',greet:false,
+   body:'يفيد [القسم] ب[المستشفى] بأن {المتطوع|المتطوعة}/ [الاسم] قد {شارك|شاركت} في العمل التطوعي بالقسم خلال الفترة من [من] إلى [إلى] بإجمالي ([الساعات]) ساعة تطوعية، {وكان مثالاً|وكانت مثالاً} في الالتزام والعطاء.'+GIVEN},
+  {k:'don_cert',n:'إفادة تبرع بالدم',cat:'donor',to:'لمن يهمه الأمر',suf:'',subj:'إفادة تبرع بالدم',greet:false,
+   body:'يفيد بنك الدم ب[المستشفى] بأن {المتبرع|المتبرعة}/ [الاسم]، {حامل|حاملة} الهوية رقم ([الهوية])، قد {حضر|حضرت} إلى بنك الدم {وتبرع|وتبرعت} بالدم بتاريخ [تاريخ_التبرع].'+GIVEN},
+  {k:'campaign',n:'طلب تنظيم حملة تبرع بالدم',cat:'',to:'سعادة مدير المستشفى',suf:'حفظه الله',subj:'طلب تنظيم حملة تبرع بالدم',greet:true,
+   body:'نظراً لحاجة بنك الدم بالمستشفى إلى تعزيز المخزون من وحدات الدم ومشتقاته، وانطلاقاً من دور المستشفى في خدمة المجتمع، نأمل من سعادتكم التكرم بالموافقة على تنظيم حملة تبرع بالدم بتاريخ (......) في (......)، والتوجيه للجهات المعنية بالتعاون والتنسيق اللازم.\n\nشاكرين ومقدرين دعمكم المستمر.'},
+  {k:'assign',n:'تكليف موظف بمهمة',cat:'staff',to:'{الزميل|الزميلة}/ [الاسم]',suf:'{المحترم|المحترمة}',subj:'تكليف',greet:true,
+   body:'بناءً على ما تقتضيه مصلحة العمل، نفيدكم بأنه تقرر تكليفكم بـ (......) اعتباراً من تاريخ (......)، وذلك إلى جانب عملكم الأساسي.\n\nآملين منكم القيام بالمهمة على الوجه المطلوب، ورفع ما يلزم إلى رئيس القسم أولاً بأول.'},
+  {k:'notice',n:'لفت نظر',cat:'staff',to:'{الزميل|الزميلة}/ [الاسم]',suf:'{المحترم|المحترمة}',subj:'لفت نظر',greet:true,
+   body:'لوحظ عليكم بتاريخ (......) (......)، وهذا يتعارض مع أنظمة العمل وتعليمات القسم.\n\nعليه نلفت نظركم إلى ضرورة عدم تكرار ذلك مستقبلاً والالتزام التام بالتعليمات، علماً بأنه في حال التكرار سيتم اتخاذ الإجراء النظامي اللازم.'},
+  {k:'thanks',n:'شكر داخلي لموظف',cat:'staff',to:'{الزميل|الزميلة}/ [الاسم]',suf:'{المحترم|المحترمة}',subj:'شكر وتقدير',greet:true,
+   body:'يسرّ [القسم] أن يتقدم إليكم بخالص الشكر والتقدير على ما بذلتموه من جهود متميزة في (......)، وما أظهرتموه من حرص وإخلاص في أداء العمل.\n\nسائلين المولى لكم دوام التوفيق والسداد.'},
+  {k:'circular',n:'تعميم داخلي لمنسوبي القسم',cat:'',to:'جميع منسوبي [القسم]',suf:'المحترمين',subj:'تعميم',greet:true,
+   body:'نود الإحاطة بأنه (......).\n\nعليه نأمل من الجميع الاطلاع والالتزام، والتوقيع بالعلم في الكشف المرفق.'},
+  {k:'needs',n:'طلب احتياج (كواشف / مستلزمات)',cat:'',to:'سعادة مدير إدارة الإمداد والتموين',suf:'المحترم',subj:'طلب توفير احتياجات المختبر',greet:true,
+   body:'نفيد سعادتكم بحاجة [القسم] إلى توفير الأصناف التالية:\n1- (......)    الكمية: (......)\n2- (......)    الكمية: (......)\n3- (......)    الكمية: (......)\n\nوذلك لضمان استمرارية تقديم الخدمات المخبرية للمرضى دون انقطاع، حيث إن الرصيد الحالي لا يكفي إلا لمدة (......).\n\nنأمل التكرم بالاطلاع والتوجيه بتأمينها في أقرب وقت ممكن.'},
+  {k:'maint',n:'طلب صيانة جهاز',cat:'',to:'سعادة مدير إدارة الهندسة الطبية',suf:'المحترم',subj:'طلب صيانة جهاز (......)',greet:true,
+   body:'نفيد سعادتكم بأن جهاز (......) الموجود في (......) يعاني من (......) منذ تاريخ (......)، مما أثر على سير العمل وتقديم الخدمة للمرضى.\n\nنأمل التكرم بالتوجيه بالتواصل مع الشركة الموردة / الوكيل لإصلاح الجهاز في أقرب وقت ممكن.'},
+  {k:'free',n:'خطاب بنص حر',cat:'',to:'',suf:'المحترم',subj:'',greet:true,body:''}
+];
+
+const CV_PRESETS={
+  tech:'فني مختبر طبي بخبرة عملية في إجراء التحاليل المخبرية وتشغيل أجهزة التحليل الآلية ومعايرتها، والالتزام بإجراءات ضبط الجودة الداخلية والخارجية وسلامة المختبر ومكافحة العدوى، مع إتقان أنظمة معلومات المختبر.',
+  spec:'أخصائي مختبرات طبية بخبرة في التحاليل الكيميائية والدموية والمناعية والأحياء الدقيقة، والتحقق من النتائج وتفسيرها، وتطبيق برامج ضبط الجودة الداخلي والتقييم الخارجي للجودة وفق معايير الاعتماد.',
+  bb:'متخصص في بنك الدم بخبرة في استقبال المتبرعين وتقييم أهليتهم، وتحديد الفصائل واختبارات التوافق، وفحص وحدات الدم ومشتقاته وحفظها وصرفها وفق المعايير الوطنية.',
+  head:'رئيس قسم مختبر بخبرة في إدارة العمل المخبري والإشراف على الفريق الفني، وإدارة الأجهزة والكواشف والصيانة، وتطبيق معايير الجودة والاعتماد، وتطوير الأداء ورفع كفاءة الخدمات المخبرية.',
+  grad:'خريج علوم مختبرات طبية، أتممت التدريب العملي في أقسام المختبر وبنك الدم، وأمتلك أساساً علمياً جيداً ورغبة جادة في التعلم والعمل ضمن الفريق والالتزام بمعايير الجودة والسلامة.'
+};
+const LISTS={
+  exp:{f:[['job','المسمى الوظيفي','','dl-job'],['org','جهة العمل'],['from','من'],['to','إلى'],['desc','المهام والإنجازات','ta']]},
+  edu:{f:[['degree','المؤهل'],['major','التخصص'],['school','الجهة التعليمية','','dl-org'],['year','سنة التخرج']]},
+  crs:{f:[['name','اسم الدورة / الشهادة'],['issuer','الجهة المانحة'],['year','السنة']]}
+};
+
+// ══════════ PAGES ══════════
+function page(o,inner,plain){
+  const S=DB.settings,land=o==='l';let t,b,s;
+  if(plain){t=b=s=S.plainM}else if(land){t=S.lt;b=S.lb;s=S.ls}else{t=S.pt;b=S.pb;s=S.ps}
+  const bg=plain?'':`<img class="bg" src="${land?'BG2.PNG':'BG.PNG'}" alt="" onerror="this.style.display='none'">`;
+  return{o,html:`<div class="page ${land?'land':'port'}" style="--ac:${S.ac}">${bg}<div class="safe" style="top:${t}mm;bottom:${b}mm;right:${s}mm;left:${s}mm">${inner}</div></div>`};
+}
+function preview(boxId,pages,max=3,forceGuide){
+  const box=$(boxId);if(!box)return;
+  box.classList.toggle('guide',!!(forceGuide||DB.settings.guide));
+  box.innerHTML=pages.slice(0,max).map(p=>`<div class="pv-wrap">${p.html}</div>`).join('')+(pages.length>max?`<div class="pv-note">تُعرض أول ${max} صفحات من ${pages.length}</div>`:pages.length>1?`<div class="pv-note">${pages.length} صفحات</div>`:'');
+  requestAnimationFrame(()=>{
+    let over=false;
+    fit(box);
+    box.querySelectorAll('.safe').forEach(s=>{if(s.scrollHeight>s.clientHeight+3)over=true});
+    const w=$(boxId+'-w');if(w)w.classList.toggle('show',over);
+  });
+}
+function fit(box){
+  box.querySelectorAll('.pv-wrap').forEach(w=>{
+    const p=w.firstElementChild;if(!p)return;
+    const sc=w.clientWidth/p.offsetWidth;
+    p.style.transform=`scale(${sc})`;w.style.height=(p.offsetHeight*sc)+'px';
+  });
+}
+window.addEventListener('resize',()=>document.querySelectorAll('.tab-content.active .pv').forEach(fit));
+
+async function doPrint(pages){
+  if(!pages||!pages.length)return;
+  const root=$('print-root');
+  root.innerHTML=pages.map(p=>p.html).join('');
+  $('page-style').textContent=`@page{size:A4 ${pages[0].o==='l'?'landscape':'portrait'};margin:0}`;
+  const imgs=[...root.querySelectorAll('img')].filter(i=>!i.complete);
+  await Promise.race([Promise.all(imgs.map(i=>new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,2500))]);
+  setTimeout(()=>window.print(),200);
+}
+
+// ══════════ PEOPLE ══════════
+let pFilter='all',editId=null;
+function toggleFields(){
+  const cat=$('p-cat').value;
+  document.querySelectorAll('#tab-people [data-for]').forEach(el=>el.style.display=el.dataset.for.split(' ').includes(cat)?'':'none');
+  $('lbl-job').textContent=cat==='trainee'?'التخصص':'المسمى الوظيفي';
+  $('lbl-org').textContent=cat==='trainee'?'الجامعة / الكلية':'الجهة / المنصة التطوعية';
+}
+function savePerson(){
+  const p={id:editId||uid()};PF.forEach(f=>p[f]=($('p-'+f).value||'').trim());
+  if(!p.name){toast('أدخل الاسم');return}
+  if(editId){const i=DB.people.findIndex(x=>x.id===editId);DB.people[i]=p}else DB.people.push(p);
+  save();clearPersonForm();renderPeople();toast('تم الحفظ');
+}
+function clearPersonForm(){
+  const cat=$('p-cat').value;PF.forEach(f=>$('p-'+f).value='');$('p-cat').value=cat;$('p-g').value='m';
+  editId=null;$('p-cancel').style.display='none';$('p-form-title').textContent='إضافة شخص إلى السجل';toggleFields();
+}
+function editPerson(id){
+  const p=findP(id);if(!p)return;editId=id;PF.forEach(f=>$('p-'+f).value=p[f]||'');
+  $('p-cancel').style.display='';$('p-form-title').textContent='تعديل: '+p.name;toggleFields();window.scrollTo({top:0,behavior:'smooth'});
+}
+function delPerson(id){const p=findP(id);if(p&&confirm('حذف '+p.name+' من السجل؟')){DB.people=DB.people.filter(x=>x.id!==id);save();renderPeople()}}
+function pDetails(p){
+  const per=(p.from||p.to)?`${fd(p.from)||'…'} — ${fd(p.to)||'…'}`:'';
+  const a={staff:[p.job,p.empNo&&('الرقم الوظيفي '+p.empNo)],trainee:[p.job,p.org,p.trainType,per,p.hours&&(p.hours+' ساعة')],volunteer:[p.org,per,p.hours&&(p.hours+' ساعة')],donor:[p.blood&&('فصيلة '+p.blood),p.donDate&&('تبرع '+fd(p.donDate)),p.donCount&&(p.donCount+' مرات')]}[p.cat]||[];
+  return[...a,p.phone].filter(Boolean).map(esc).join(' · ');
+}
+function renderPeople(){
+  const cnt=c=>DB.people.filter(p=>c==='all'||p.cat===c).length;
+  $('p-chips').innerHTML=[['all','الكل'],...Object.entries(CATS).map(([k,v])=>[k,v.chip])].map(([k,n])=>`<button class="chip${pFilter===k?' active':''}" onclick="pFilter='${k}';renderPeople()">${n} (${cnt(k)})</button>`).join('');
+  const q=$('p-search').value.trim();
+  const list=DB.people.filter(p=>(pFilter==='all'||p.cat===pFilter)&&(!q||[p.name,p.phone,p.nid].join(' ').includes(q)));
+  $('p-list').innerHTML=list.length?list.map(p=>`<div class="pcard">
+    <div class="pc-name">${esc(p.name)}</div>
+    <div class="pc-sub"><span class="badge">${CATS[p.cat].n+(p.g==='f'?'ة':'')}</span>${pDetails(p)}</div>
+    <div class="pc-act">
+      <button onclick="quickCert('${p.id}')">شهادة</button>
+      <button onclick="quickLetter('${p.id}')">خطاب / إفادة</button>
+      <button onclick="editPerson('${p.id}')">تعديل</button>
+      <button class="danger" onclick="delPerson('${p.id}')">حذف</button>
+    </div></div>`).join(''):`<div class="empty">${DB.people.length?'لا توجد نتائج':'السجل فارغ — أضف الموظفين والمتدربين والمتطوعين والمتبرعين من النموذج أعلاه'}</div>`;
+}
+function quickCert(id){
+  const p=findP(id);$('c-cat').value=p.cat;onCertCat();
+  document.querySelectorAll('#c-people input').forEach(i=>i.checked=i.value===id);
+  switchTab('cert');
+}
+function quickLetter(id){
+  const p=findP(id);const k={trainee:'train_cert',volunteer:'vol_cert',donor:'don_cert',staff:'thanks'}[p.cat];
+  $('l-tpl').value=k;loadLetterTpl();fillPersonSelect();$('l-person').value=id;switchTab('letter');
+}
+
+// ══════════ CERTIFICATES ══════════
+function onCertCat(){
+  const cat=$('c-cat').value;
+  $('c-tpl').innerHTML=CERT_T[cat].map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
+  loadCertTpl();renderCertPeople();
+}
+function loadCertTpl(){
+  const t=CERT_T[$('c-cat').value].find(x=>x.k===$('c-tpl').value);if(!t)return;
+  $('c-title').value=t.title;$('c-intro').value=t.intro;$('c-body').value=t.body;renderCert();
+}
+function renderCertPeople(){
+  const cat=$('c-cat').value;const keep=new Set([...document.querySelectorAll('#c-people input:checked')].map(i=>i.value));
+  const ppl=DB.people.filter(p=>p.cat===cat);
+  $('c-people').innerHTML=ppl.length?ppl.map(p=>`<label class="chk"><input type="checkbox" value="${p.id}"${keep.has(p.id)?' checked':''}> ${esc(p.name)} <small>${pDetails(p)}</small></label>`).join(''):`<div class="empty">لا يوجد ${CATS[cat].pl} في السجل</div>`;
+}
+function certAll(){const b=[...document.querySelectorAll('#c-people input')];const on=b.some(i=>!i.checked);b.forEach(i=>i.checked=on);renderCert()}
+function subLine(cat,p){
+  if(p.sub!==undefined)return p.sub;
+  if(cat==='staff')return p.job||'';
+  if(cat==='trainee')return[p.job&&('تخصص: '+p.job),p.org].filter(Boolean).join(' — ');
+  if(cat==='volunteer')return p.org||'';
+  if(cat==='donor')return p.blood?('فصيلة الدم: '+p.blood):'';
+  return'';
+}
+function certList(){
+  const cat=$('c-cat').value;
+  const l=[...document.querySelectorAll('#c-people input:checked')].map(i=>findP(i.value)).filter(Boolean);
+  const mn=$('c-mname').value.trim();
+  if(mn)l.push({name:mn,g:$('c-mg').value,sub:$('c-msub').value.trim(),cat});
+  return l;
+}
+function certInner(p,cat){
+  const S=DB.settings,d=pd($('c-date').value)||new Date();const sub=subLine(cat,p);
+  const sig=(t,n)=>`<div class="sig"><div class="t">${esc(t)}</div><div>${esc(n)}</div><div class="l">التوقيع: ....................</div></div>`;
+  return`<div class="cert">
+    <div class="cert-title">${esc(tfill($('c-title').value,p))}</div>
+    <div class="cert-intro">${esc(tfill($('c-intro').value,p))}</div>
+    <div class="cert-name"><span class="lb">${esc(gfill(CATS[cat].lbl,p.g))}/</span> ${esc(p.name)}</div>
+    ${sub?`<div class="cert-sub">${esc(sub)}</div>`:''}
+    <div class="cert-body">${esc(tfill($('c-body').value,p))}</div>
+    <div class="cert-foot">${sig(S.signerTitle,S.signerName)}<div class="cert-date">حُرِّرت في: ${hij(d)}<br>الموافق: ${greg(d)}</div>${$('c-sig2').checked?sig(S.sig2Title,S.sig2Name):'<div class="sig"></div>'}</div>
+  </div>`;
+}
+function certPages(){
+  const cat=$('c-cat').value,o=$('c-o').value;let l=certList();
+  if(!l.length){toast('اختر مستفيداً أو اكتب اسماً');return[]}
+  return l.map(p=>page(o,certInner(p,cat)));
+}
+function renderCert(){
+  const cat=$('c-cat').value,o=$('c-o').value;let l=certList();
+  const n=l.length;if(!n)l=[{name:'اسم المستفيد',g:'m',sub:'',cat}];
+  $('c-print').textContent=n>1?`طباعة ${n} شهادات / حفظ PDF`:'طباعة / حفظ PDF';
+  preview('pv-cert',l.map(p=>page(o,certInner(p,cat))),2);
+}
+
+// ══════════ LETTERS ══════════
+function fillPersonSelect(){
+  const cur=$('l-person').value;
+  $('l-person').innerHTML='<option value="">— بدون —</option>'+Object.entries(CATS).map(([k,c])=>{
+    const ppl=DB.people.filter(p=>p.cat===k);return ppl.length?`<optgroup label="${c.chip}">${ppl.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</optgroup>`:'';
+  }).join('');
+  $('l-person').value=findP(cur)?cur:'';
+}
+function loadLetterTpl(){
+  const t=LETTER_T.find(x=>x.k===$('l-tpl').value);if(!t)return;
+  $('l-to').value=t.to;$('l-suf').value=t.suf;$('l-subj').value=t.subj;$('l-greet').checked=t.greet;$('l-body').value=t.body;
+  $('l-close').value=t.greet?'وتقبلوا خالص التحية والتقدير،،،':'والله الموفق،،،';
+  const sel=findP($('l-person').value);
+  if(t.cat&&(!sel||sel.cat!==t.cat)){const first=DB.people.find(p=>p.cat===t.cat);$('l-person').value=first?first.id:''}
+  renderLetter();
+}
+function letterInner(){
+  const S=DB.settings,p=findP($('l-person').value)||{g:'m'},d=pd($('l-date').value)||new Date();
+  const meta=$('l-meta').checked?`<div class="ltr-meta"><span>الرقم: ${esc($('l-num').value)||'.............'}</span><span>التاريخ: ${hij(d)} الموافق ${greg(d)}</span><span>المرفقات: ${esc($('l-att').value)||'—'}</span></div>`:'';
+  const to=tfill($('l-to').value,p),suf=tfill($('l-suf').value,p),subj=tfill($('l-subj').value,p);
+  const cc=$('l-cc').value.trim(),close=$('l-close').value;
+  return`<div class="ltr" style="font-size:${$('l-fs').value}pt">${meta}
+    ${to?`<div class="ltr-to"><span>${esc(to)}</span><span>${esc(suf)}</span></div>`:''}
+    ${$('l-greet').checked?'<div class="ltr-greet">السلام عليكم ورحمة الله وبركاته، وبعد:</div>':''}
+    ${subj?`<div class="ltr-subj">الموضوع: ${esc(subj)}</div>`:''}
+    <div class="ltr-body">${esc(tfill($('l-body').value,p))}</div>
+    ${close?`<div class="ltr-close">${esc(close)}</div>`:''}
+    <div class="ltr-sig"><div class="t">${esc(S.signerTitle)}</div><div class="sp"></div><div>${esc(S.signerName)}</div></div>
+    ${cc?`<div class="ltr-cc"><b>صورة مع التحية لـ:</b><br>${cc.split('\n').map(x=>'- '+esc(x)).join('<br>')}</div>`:''}
+  </div>`;
+}
+function letterPages(){return[page('p',letterInner())]}
+function renderLetter(){$('l-fs-v').textContent=$('l-fs').value;preview('pv-letter',letterPages(),1)}
+
+// ══════════ SHEETS ══════════
+function autoSheetTitle(){
+  const t=$('s-type').value,c=$('s-cat').value;const pl=c==='all'?'منسوبي القسم':CATS[c].pl;
+  $('s-title').value=t==='att'?`كشف حضور وانصراف ${pl}`:t==='ack'?'كشف التوقيع بالعلم والاطلاع':`بيان ${pl}`;
+  renderSheet();
+}
+function sheetCols(type,cat){
+  const N={h:'م',w:'7%',v:(p,i)=>i+1},NM={h:'الاسم',w:'',v:p=>p.name,nm:1};
+  const role=p=>p.job||CATS[p.cat].n;
+  if(type==='att')return[N,NM,{h:'الصفة',w:'17%',v:role},{h:'توقيع الحضور',w:'14%',v:()=>''},{h:'الوقت',w:'9%',v:()=>''},{h:'توقيع الانصراف',w:'14%',v:()=>''},{h:'الوقت',w:'9%',v:()=>''}];
+  if(type==='ack')return[N,NM,{h:'الصفة',w:'20%',v:role},{h:'التوقيع',w:'20%',v:()=>''},{h:'التاريخ',w:'15%',v:()=>''}];
+  const C={
+    staff:[N,NM,{h:'المسمى الوظيفي',v:p=>p.job},{h:'الرقم الوظيفي',w:'14%',v:p=>p.empNo},{h:'الجوال',w:'15%',v:p=>p.phone}],
+    trainee:[N,NM,{h:'التخصص',v:p=>p.job},{h:'الجهة',v:p=>p.org},{h:'من',w:'13%',v:p=>fd(p.from)},{h:'إلى',w:'13%',v:p=>fd(p.to)},{h:'الساعات',w:'8%',v:p=>p.hours}],
+    volunteer:[N,NM,{h:'الجهة',v:p=>p.org},{h:'من',w:'14%',v:p=>fd(p.from)},{h:'إلى',w:'14%',v:p=>fd(p.to)},{h:'الساعات',w:'9%',v:p=>p.hours}],
+    donor:[N,NM,{h:'رقم الهوية',w:'15%',v:p=>p.nid},{h:'الفصيلة',w:'9%',v:p=>p.blood},{h:'تاريخ التبرع',w:'15%',v:p=>fd(p.donDate)},{h:'الجوال',w:'14%',v:p=>p.phone}],
+    all:[N,NM,{h:'الفئة',w:'12%',v:p=>CATS[p.cat].n},{h:'المسمى / التخصص / الجهة',v:p=>p.job||p.org||p.blood},{h:'الجوال',w:'15%',v:p=>p.phone}]
+  };return C[cat];
+}
+function sheetPages(){
+  const S=DB.settings,type=$('s-type').value,cat=$('s-cat').value,o=$('s-o').value;
+  const ppl=DB.people.filter(p=>cat==='all'||p.cat===cat);const cols=sheetCols(type,cat);
+  const rows=ppl.map((p,i)=>cols.map(c=>c.v(p,i)??''));
+  const ex=Math.max(0,parseInt($('s-extra').value)||0);
+  for(let i=0;i<ex;i++)rows.push(cols.map((c,j)=>j===0?rows.length+1:''));
+  const H=o==='l'?210:297,t=o==='l'?S.lt:S.pt,b=o==='l'?S.lb:S.pb;
+  const per=Math.max(4,Math.floor((H-t-b-40)/8.6));
+  const chunks=[];for(let i=0;i<rows.length;i+=per)chunks.push(rows.slice(i,i+per));if(!chunks.length)chunks.push([]);
+  const d=pd($('s-date').value)||new Date(),note=$('s-note').value.trim();
+  const dateLine=type==='list'?`بتاريخ ${hij(d)} الموافق ${greg(d)}`:`اليوم: ${weekday(d)} — التاريخ: ${hij(d)} الموافق ${greg(d)}`;
+  return chunks.map((ch,pi)=>page(o,`<div class="sh">
+    <div class="sh-title">${esc($('s-title').value)}</div>
+    <div class="sh-sub">${esc(S.dept)} — ${esc(S.hospital)}<br>${dateLine}${note?'<br>'+esc(note):''}</div>
+    <table class="sht"><thead><tr>${cols.map(c=>`<th${c.w?` style="width:${c.w}"`:''}>${c.h}</th>`).join('')}</tr></thead>
+    <tbody>${ch.map(r=>`<tr>${r.map((v,j)=>`<td${cols[j].nm?' class="nm"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    <div class="sh-foot"><span>${chunks.length>1?`صفحة ${pi+1} من ${chunks.length}`:''}</span><div class="sig" style="font-size:10.5pt"><div class="t">${esc(S.signerTitle)}</div><div>${esc(S.signerName)}</div></div></div>
+  </div>`));
+}
+function renderSheet(){preview('pv-sheet',sheetPages(),2)}
+
+// ══════════ CV ══════════
+function applyCvPreset(){const k=$('cv-preset').value;if(CV_PRESETS[k]){$('cv-summary').value=CV_PRESETS[k];DB.cv.summary=CV_PRESETS[k];save();renderCV()}}
+function addItem(k){(DB.cv[k]=DB.cv[k]||[]).push({});save();renderList(k);renderCV()}
+function delItem(k,i){DB.cv[k].splice(i,1);save();renderList(k);renderCV()}
+function renderList(k){
+  const arr=DB.cv[k]=DB.cv[k]||[];
+  $('cv-'+k).innerHTML=arr.map((it,i)=>`<div class="entry"><button class="x" onclick="delItem('${k}',${i})">حذف</button>${LISTS[k].f.map(([f,lab,type,dl])=>`<div class="fg"><label>${lab}</label>${type==='ta'?`<textarea rows="2" data-li="${k}|${i}|${f}">${esc(it[f]||'')}</textarea>`:`<input type="text"${dl?` list="${dl}"`:''} data-li="${k}|${i}|${f}" value="${esc(it[f]||'')}">`}</div>`).join('')}</div>`).join('');
+}
+function loadPhoto(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{const im=new Image();im.onload=()=>{const s=Math.min(1,360/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);DB.cv.photo=c.toDataURL('image/jpeg',.85);save();renderPhoto();renderCV()};im.src=ev.target.result};
+  r.readAsDataURL(f);
+}
+function removePhoto(){delete DB.cv.photo;$('cv-photo').value='';save();renderPhoto();renderCV()}
+function renderPhoto(){const i=$('cv-photo-img');i.style.display=DB.cv.photo?'':'none';if(DB.cv.photo)i.src=DB.cv.photo;$('cv-photo-del').style.display=DB.cv.photo?'':'none'}
+function cvInner(){
+  const c=DB.cv,sec=(t,h)=>h?`<div class="cv-s"><div class="cv-st">${t}</div>${h}</div>`:'';
+  const items=(k,fn)=>(c[k]||[]).filter(x=>Object.values(x).some(Boolean)).map(fn).join('');
+  const sk=(c.skills||'').split(/[\n،,]+/).map(s=>s.trim()).filter(Boolean);
+  const ct=[c.phone&&('الجوال: '+c.phone),c.email,c.city,c.nat&&('الجنسية: '+c.nat)].filter(Boolean);
+  return`<div class="cv">
+    <div class="cv-h">${c.photo?`<img class="cv-ph" src="${c.photo}" alt="">`:''}<div><div class="cv-n">${esc(c.name||'الاسم الكامل')}</div><div class="cv-j">${esc(c.job||'')}</div>${ct.length?`<div class="cv-c">${ct.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div></div>
+    ${sec('الملخص المهني',c.summary?`<div>${esc(c.summary)}</div>`:'')}
+    ${sec('الخبرات العملية',items('exp',e=>`<div class="cv-i"><div class="cv-ih">${esc(e.job||'')}</div><div class="cv-is">${esc([e.org,[e.from,e.to].filter(Boolean).join(' – ')].filter(Boolean).join(' | '))}</div>${e.desc?`<div>${esc(e.desc)}</div>`:''}</div>`))}
+    ${sec('المؤهلات العلمية',items('edu',e=>`<div class="cv-i"><div class="cv-ih">${esc([e.degree,e.major].filter(Boolean).join(' — '))}</div><div class="cv-is">${esc([e.school,e.year].filter(Boolean).join(' | '))}</div></div>`))}
+    ${sec('الدورات والشهادات المهنية',items('crs',e=>`<div class="cv-i"><div class="cv-ih">${esc(e.name||'')}</div><div class="cv-is">${esc([e.issuer,e.year].filter(Boolean).join(' | '))}</div></div>`))}
+    ${sec('المهارات',sk.length?`<div class="cv-sk">${sk.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:'')}
+  </div>`;
+}
+function cvPages(){return[page('p',cvInner(),!DB.cv.official)]}
+function renderCV(){preview('pv-cv',cvPages(),1)}
+
+// ══════════ SETTINGS ══════════
+function updateHeader(){$('hdr-sub').textContent=`${DB.settings.dept} · ${DB.settings.hospital}`;document.querySelector('meta[name=theme-color]').content=DB.settings.ac}
+function testInner(o){const S=DB.settings,l=o==='l';return`<div class="test-box">منطقة الكتابة الآمنة<br>أعلى ${l?S.lt:S.pt} مم · أسفل ${l?S.lb:S.pb} مم · الجانبين ${l?S.ls:S.ps} مم<br>يجب ألا يتداخل هذا الإطار مع ترويسة النموذج أو تذييله</div>`}
+function renderSettingsPv(){preview('pv-settings',[page('p',testInner('p')),page('l',testInner('l'))],2,true)}
+function testPrint(o){doPrint([page(o,testInner(o))])}
+function exportData(){
+  const b=new Blob([JSON.stringify(DB,null,1)],{type:'application/json'});const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=`lab-docs-backup-${todayISO()}.json`;document.body.appendChild(a);a.click();a.remove();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.people)throw 0;
+    if(!confirm(`استيراد ${d.people.length} سجل؟ سيتم استبدال البيانات الحالية.`))return;
+    DB={settings:{...DEF,...(d.settings||{})},people:d.people,cv:d.cv||{}};save();location.reload()}catch(x){toast('ملف غير صالح')}};
+  r.readAsText(f);e.target.value='';
+}
+function wipeAll(){if(confirm('حذف جميع البيانات (السجل والسيرة والإعدادات) نهائياً؟')){localStorage.removeItem(KEY);location.reload()}}
+
+// ══════════ TABS & EVENTS ══════════
+const RENDER={cert:renderCert,letter:renderLetter,sheet:renderSheet,cv:renderCV,settings:renderSettingsPv};
+function switchTab(id){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.t===id));
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.toggle('active',c.id==='tab-'+id));
+  window.scrollTo(0,0);
+  if(id==='people')renderPeople();
+  if(id==='cert')renderCertPeople();
+  if(id==='letter')fillPersonSelect();
+  if(id==='cv'){['exp','edu','crs'].forEach(renderList);renderPhoto()}
+  RENDER[id]&&RENDER[id]();
+}
+let tmr;
+function onAny(e){
+  const el=e.target;
+  if(el.dataset.s!==undefined){DB.settings[el.dataset.s]=el.type==='checkbox'?el.checked:el.type==='number'?(parseFloat(el.value)||0):el.value;save();updateHeader()}
+  if(el.dataset.cv!==undefined){DB.cv[el.dataset.cv]=el.type==='checkbox'?el.checked:el.value;save()}
+  if(el.dataset.li!==undefined){const[k,i,f]=el.dataset.li.split('|');DB.cv[k][+i][f]=el.value;save()}
+  const tab=el.closest('.tab-content');if(!tab)return;const id=tab.id.slice(4);
+  if(RENDER[id]){clearTimeout(tmr);tmr=setTimeout(RENDER[id],250)}
+}
+document.addEventListener('input',onAny);
+document.addEventListener('change',onAny);
+
+document.addEventListener('DOMContentLoaded',()=>{
+  ['BG.PNG','BG2.PNG'].forEach(s=>{const i=new Image();i.src=s});
+  ['c-date','l-date','s-date'].forEach(id=>$(id).value=todayISO());
+  $('l-tpl').innerHTML=LETTER_T.map(t=>`<option value="${t.k}">${t.n}</option>`).join('');
+  $('l-fs').value=DB.settings.fs;
+  document.querySelectorAll('[data-s]').forEach(el=>{const v=DB.settings[el.dataset.s];if(el.type==='checkbox')el.checked=!!v;else el.value=v});
+  document.querySelectorAll('[data-cv]').forEach(el=>{const v=DB.cv[el.dataset.cv];if(el.type==='checkbox')el.checked=!!v;else el.value=v||''});
+  onCertCat();fillPersonSelect();loadLetterTpl();autoSheetTitle();
+  toggleFields();updateHeader();renderPeople();
+});
+</script>
+</body>
+</html>
